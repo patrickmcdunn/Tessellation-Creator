@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tessellation Studio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="control-panel glass">
+        <header class="panel-header">
+          <p class="eyebrow">Creative Geometry Lab</p>
+          <h1>Tessellation Studio</h1>
+          <p class="subtitle">
+            Design endlessly customizable tiling artwork with live controls,
+            animation, and instant export.
+          </p>
+        </header>
+
+        <section class="preset-row">
+          <button class="preset-btn" data-preset="auroraBurst">Aurora Burst</button>
+          <button class="preset-btn" data-preset="solarInk">Solar Ink</button>
+          <button class="preset-btn" data-preset="monoWave">Mono Wave</button>
+          <button class="preset-btn" data-preset="neonGrid">Neon Grid</button>
+        </section>
+
+        <form id="controls-form" autocomplete="off">
+          <section class="control-group">
+            <h2>Geometry</h2>
+
+            <label class="control">
+              <span>Tiling Pattern</span>
+              <select id="tiling" name="tiling">
+                <option value="hexagon">Hexagon</option>
+                <option value="square">Square</option>
+                <option value="triangle">Triangle</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Cell Size</span>
+                <span class="value" data-for="cellSize"></span>
+              </div>
+              <input id="cellSize" name="cellSize" type="range" min="18" max="180" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Gap</span>
+                <span class="value" data-for="gap"></span>
+              </div>
+              <input id="gap" name="gap" type="range" min="0" max="40" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Canvas Padding</span>
+                <span class="value" data-for="canvasPadding"></span>
+              </div>
+              <input id="canvasPadding" name="canvasPadding" type="range" min="0" max="140" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Max Tiles</span>
+                <span class="value" data-for="maxTiles"></span>
+              </div>
+              <input id="maxTiles" name="maxTiles" type="range" min="300" max="9000" step="50" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Rotation</span>
+                <span class="value" data-for="rotation"></span>
+              </div>
+              <input id="rotation" name="rotation" type="range" min="0" max="360" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Inset</span>
+                <span class="value" data-for="inset"></span>
+              </div>
+              <input id="inset" name="inset" type="range" min="0" max="36" step="0.5" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Scale Variance</span>
+                <span class="value" data-for="scaleVariance"></span>
+              </div>
+              <input id="scaleVariance" name="scaleVariance" type="range" min="0" max="80" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Angle Jitter</span>
+                <span class="value" data-for="angleJitter"></span>
+              </div>
+              <input id="angleJitter" name="angleJitter" type="range" min="0" max="45" step="0.5" />
+            </label>
+
+            <div class="inline-toggles">
+              <label class="toggle">
+                <input id="mirrorX" name="mirrorX" type="checkbox" />
+                <span>Mirror X</span>
+              </label>
+              <label class="toggle">
+                <input id="mirrorY" name="mirrorY" type="checkbox" />
+                <span>Mirror Y</span>
+              </label>
+            </div>
+          </section>
+
+          <section class="control-group">
+            <h2>Motion & Distortion</h2>
+
+            <div class="inline-toggles">
+              <label class="toggle">
+                <input id="animate" name="animate" type="checkbox" />
+                <span>Animate</span>
+              </label>
+            </div>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Wave Amplitude</span>
+                <span class="value" data-for="waveAmp"></span>
+              </div>
+              <input id="waveAmp" name="waveAmp" type="range" min="0" max="90" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Wave Frequency</span>
+                <span class="value" data-for="waveFreq"></span>
+              </div>
+              <input id="waveFreq" name="waveFreq" type="range" min="1" max="80" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Wave Speed</span>
+                <span class="value" data-for="waveSpeed"></span>
+              </div>
+              <input id="waveSpeed" name="waveSpeed" type="range" min="0" max="160" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Swirl</span>
+                <span class="value" data-for="swirl"></span>
+              </div>
+              <input id="swirl" name="swirl" type="range" min="-180" max="180" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Pulse</span>
+                <span class="value" data-for="pulse"></span>
+              </div>
+              <input id="pulse" name="pulse" type="range" min="0" max="100" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Flow Drift</span>
+                <span class="value" data-for="drift"></span>
+              </div>
+              <input id="drift" name="drift" type="range" min="0" max="4" step="0.1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Jitter</span>
+                <span class="value" data-for="jitter"></span>
+              </div>
+              <input id="jitter" name="jitter" type="range" min="0" max="48" step="0.5" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Seed</span>
+                <span class="value" data-for="seed"></span>
+              </div>
+              <input id="seed" name="seed" type="range" min="1" max="9999" step="1" />
+            </label>
+          </section>
+
+          <section class="control-group">
+            <h2>Color & Material</h2>
+
+            <label class="control">
+              <span>Palette Preset</span>
+              <select id="palettePreset" name="palettePreset">
+                <option value="aurora">Aurora</option>
+                <option value="sunset">Sunset</option>
+                <option value="ocean">Ocean</option>
+                <option value="forest">Forest</option>
+                <option value="frost">Frost</option>
+                <option value="ember">Ember</option>
+                <option value="custom">Custom</option>
+              </select>
+            </label>
+
+            <label class="control">
+              <span>Color Mode</span>
+              <select id="colorMode" name="colorMode">
+                <option value="palette">Palette Cycle</option>
+                <option value="gradient">Per-Tile Gradient</option>
+                <option value="duotone">Duotone</option>
+                <option value="mono">Monochrome</option>
+              </select>
+            </label>
+
+            <div class="color-grid">
+              <label class="control color-control">
+                <span>Primary</span>
+                <input id="primaryColor" name="primaryColor" type="color" />
+              </label>
+              <label class="control color-control">
+                <span>Secondary</span>
+                <input id="secondaryColor" name="secondaryColor" type="color" />
+              </label>
+              <label class="control color-control">
+                <span>Accent</span>
+                <input id="accentColor" name="accentColor" type="color" />
+              </label>
+            </div>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Hue Shift</span>
+                <span class="value" data-for="hueShift"></span>
+              </div>
+              <input id="hueShift" name="hueShift" type="range" min="-180" max="180" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Color Noise</span>
+                <span class="value" data-for="colorNoise"></span>
+              </div>
+              <input id="colorNoise" name="colorNoise" type="range" min="0" max="80" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Opacity</span>
+                <span class="value" data-for="opacity"></span>
+              </div>
+              <input id="opacity" name="opacity" type="range" min="10" max="100" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Line Width</span>
+                <span class="value" data-for="lineWidth"></span>
+              </div>
+              <input id="lineWidth" name="lineWidth" type="range" min="0" max="12" step="0.1" />
+            </label>
+
+            <div class="inline-toggles">
+              <label class="toggle">
+                <input id="stroke" name="stroke" type="checkbox" />
+                <span>Stroke</span>
+              </label>
+            </div>
+
+            <label class="control">
+              <span>Stroke Color</span>
+              <input id="strokeColor" name="strokeColor" type="color" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Stroke Alpha</span>
+                <span class="value" data-for="strokeAlpha"></span>
+              </div>
+              <input id="strokeAlpha" name="strokeAlpha" type="range" min="0" max="100" step="1" />
+            </label>
+
+            <label class="control">
+              <span>Blend Mode</span>
+              <select id="blendMode" name="blendMode">
+                <option value="source-over">Normal</option>
+                <option value="screen">Screen</option>
+                <option value="overlay">Overlay</option>
+                <option value="multiply">Multiply</option>
+                <option value="lighten">Lighten</option>
+                <option value="difference">Difference</option>
+              </select>
+            </label>
+          </section>
+
+          <section class="control-group">
+            <h2>Lighting & Background</h2>
+
+            <div class="color-grid">
+              <label class="control color-control">
+                <span>Background</span>
+                <input id="bgColor" name="bgColor" type="color" />
+              </label>
+              <label class="control color-control">
+                <span>Glow Color</span>
+                <input id="bgAccent" name="bgAccent" type="color" />
+              </label>
+              <label class="control color-control">
+                <span>Shadow Color</span>
+                <input id="shadowColor" name="shadowColor" type="color" />
+              </label>
+            </div>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Gradient Angle</span>
+                <span class="value" data-for="bgGradient"></span>
+              </div>
+              <input id="bgGradient" name="bgGradient" type="range" min="0" max="360" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Background Texture</span>
+                <span class="value" data-for="backgroundTexture"></span>
+              </div>
+              <input id="backgroundTexture" name="backgroundTexture" type="range" min="0" max="100" step="1" />
+            </label>
+
+            <label class="control">
+              <div class="label-row">
+                <span>Shadow Blur</span>
+                <span class="value" data-for="shadowBlur"></span>
+              </div>
+              <input id="shadowBlur" name="shadowBlur" type="range" min="0" max="50" step="1" />
+            </label>
+
+            <div class="inline-toggles">
+              <label class="toggle">
+                <input id="showGuides" name="showGuides" type="checkbox" />
+                <span>Show Guides</span>
+              </label>
+            </div>
+          </section>
+        </form>
+
+        <section class="actions-row">
+          <button id="randomizeBtn" class="action-btn accent" type="button">Randomize</button>
+          <button id="resetBtn" class="action-btn" type="button">Reset</button>
+          <button id="downloadBtn" class="action-btn" type="button">Download PNG</button>
+          <button id="shareBtn" class="action-btn" type="button">Copy Share Link</button>
+        </section>
+      </aside>
+
+      <main class="preview-panel">
+        <div class="preview-topbar glass">
+          <div class="chip">Tiles: <strong id="tileCount">0</strong></div>
+          <div class="chip">FPS: <strong id="fpsValue">0</strong></div>
+          <div class="chip">Resolution: <strong id="resolutionValue">0 × 0</strong></div>
+        </div>
+
+        <section class="canvas-shell glass">
+          <canvas id="tessellation-canvas"></canvas>
+        </section>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
